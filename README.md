@@ -234,9 +234,11 @@ saved original wallpaper when switching from native mode. Subsequent runs retain
 an explicitly chosen mode when `-WallpaperMode` is omitted. `-WithoutZebar` only
 disables the bar; combine it with `-WallpaperMode None` for a minimal baseline.
 
-The image is copied from `windows/multimonitor/resources/coniston.jpg` to
-`%USERPROFILE%\.glzr\glazewm\wallpaper.jpg`, independently of Zebar. Replace the
-source image and rerun Apply to change it. Original per-monitor wallpaper paths,
+The image comes from the `windows/theme` submodule
+([dotfiles-theme](https://github.com/maxnaro/dotfiles-theme), `assets/coniston.jpg`)
+and is copied to `%USERPROFILE%\.glzr\glazewm\wallpaper.jpg`, independently of
+Zebar; Apply also places it in the installed widget pack's `resources/`. Update the
+submodule image and rerun Apply to change it. Original per-monitor wallpaper paths,
 position and background colour are backed up before a native change. In Auto
 mode, sign-in verifies the effective wallpaper and uses an overlay if Windows
 has replaced it; it does not repeatedly reapply native wallpaper.
@@ -597,6 +599,11 @@ Logs remain at `%LOCALAPPDATA%\GlazeWMStartup\startup.log`.
 The independent Rust Flow plugin is at https://github.com/maxnaro/flow-glazewm,
 linked here as `windows/plugins/flow-glazewm`. Initialize it with
 `git submodule update --init windows/plugins/flow-glazewm`.
+
+The Chocolatier Flow theme and Coniston wallpaper are owned by
+[dotfiles-theme](https://github.com/maxnaro/dotfiles-theme), linked as the
+`windows/theme` submodule. Run `git submodule update --init windows/theme`
+(or clone with `--recurse-submodules`) before `Apply.ps1` / `Configure-Launcher.ps1`.
 
 The standalone startup tests use temporary files and mocked scheduled tasks.
 Their optional `-Live` switch also queries an existing GlazeWM IPC server while

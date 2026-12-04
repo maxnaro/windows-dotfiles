@@ -76,7 +76,10 @@ $settingsPath = Join-Path $flowData 'Settings\Settings.json'
 $settings = Read-SettingJson $settingsPath
 # Keep custom themes in portable UserData so Flow updates retain them.
 $themePath = Join-Path $flowData 'Themes\Chocolatier.xaml'
-Write-SettingText $themePath ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'flow-launcher\Chocolatier.xaml')))
+# The theme is owned by the dotfiles-theme submodule (windows/theme).
+$themeSource = Join-Path $PSScriptRoot 'theme\assets\Chocolatier.xaml'
+if (-not (Test-Path -LiteralPath $themeSource)) { throw "Missing $themeSource. Run: git submodule update --init windows/theme" }
+Write-SettingText $themePath ([IO.File]::ReadAllText($themeSource))
 Set-JsonProperty $settings 'Theme' 'Chocolatier'
 Set-JsonProperty $settings 'UseClock' $false
 Set-JsonProperty $settings 'UseDate' $false

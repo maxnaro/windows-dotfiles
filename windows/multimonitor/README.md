@@ -8,8 +8,8 @@ monitor. All bar variants share local Lucide SVG icons through `icons.js` and
 
 ### `wallpaper`
 
-Coniston photo filling every monitor behind application windows. Uses the local
-`resources/coniston.jpg` image and passes desktop clicks through the native
+Coniston photo filling every monitor behind application windows. Uses the
+`resources/coniston.jpg` image (copied from the `windows/theme` submodule by `Apply.ps1`) and passes desktop clicks through the native
 window. This does not modify Windows wallpaper policies.
 
 ### `vanilla`

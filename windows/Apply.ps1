@@ -109,13 +109,18 @@ try {
     }
     if ($hadPack) { Clear-WidgetPack $packPath }
     Copy-WidgetPack (Join-Path $PSScriptRoot 'multimonitor') $packPath
+    # The wallpaper image is owned by the dotfiles-theme submodule (windows/theme).
+    $wallpaperSource = Join-Path $PSScriptRoot 'theme\assets\coniston.jpg'
+    if (-not (Test-Path -LiteralPath $wallpaperSource)) { throw "Missing $wallpaperSource. Run: git submodule update --init windows/theme" }
+    New-Item -ItemType Directory -Path (Join-Path $packPath 'resources') -Force | Out-Null
+    Copy-Item -LiteralPath $wallpaperSource -Destination (Join-Path $packPath 'resources\coniston.jpg') -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'settings.json') -Destination $settingsPath
     $installed = Split-Path -Parent $configPath
     # Build the installed Flow cache too; the source-side cache is used by targeted updates/tests.
     & (Join-Path $installed 'Watch-FlowWorkspace.ps1') -Build
     if (-not $NoRestart) { Stop-DesktopWallpaper -Wait }
     $image = Join-Path $installed 'wallpaper.jpg'
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'multimonitor\resources\coniston.jpg') -Destination $image -Force
+    Copy-Item -LiteralPath $wallpaperSource -Destination $image -Force
     $desktop = Set-DesktopWallpaperConfiguration -Mode $WallpaperMode -ImagePath $image -Directory $installed -BackupDirectory $backupPath
     & (Join-Path $installed 'Watch-TitleBars.ps1') -Build
     $titleBarsEnabled = $true
